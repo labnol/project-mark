@@ -25,6 +25,7 @@ function createHarness() {
   const state = new Map();
   let themeListener;
   let folderListener;
+  let debugListener;
   let activeQuickPick;
   const item = {
     shown: false,
@@ -80,6 +81,10 @@ function createHarness() {
       name: 'repo',
       onDidChangeWorkspaceFolders(fn) { folderListener = fn; return { dispose() {} }; }
     },
+    debug: {
+      activeDebugSession: undefined,
+      onDidChangeActiveDebugSession(fn) { debugListener = fn; return { dispose() {} }; }
+    },
     commands: {
       registerCommand(id, fn) { registered.set(id, fn); return { dispose() {} }; },
       async executeCommand(id, ...args) {
@@ -98,7 +103,8 @@ function createHarness() {
     vscode, item, registered, contextValues, state, ready,
     getQuickPick: () => activeQuickPick,
     fireTheme: kind => { vscode.window.activeColorTheme.kind = kind; return themeListener(); },
-    fireFolders: folders => { vscode.workspace.workspaceFolders = folders; return folderListener(); }
+    fireFolders: folders => { vscode.workspace.workspaceFolders = folders; return folderListener(); },
+    fireDebug: session => { vscode.debug.activeDebugSession = session; return debugListener(); }
   };
 }
 
@@ -163,4 +169,18 @@ test('open QuickPick closes cleanly if workspace changes while picker is open', 
   assert.equal(qp.disposed, true);
   assert.equal(await pickPromise, undefined);
   assert.equal(h.contextValues.get('projectMark.symbol'), secondId);
+});
+
+test('the status bar mark uses the theme foreground while a debug session is active', async () => {
+  const h = createHarness();
+  const id = await h.ready;
+  const dark = symbols.find(s => s.id === id).dark;
+  assert.equal(h.item.color, dark);
+
+  await h.fireDebug({ id: 'session' });
+  assert.equal(h.item.color, undefined);
+
+  await h.fireDebug(undefined);
+  assert.equal(h.item.color, dark);
+  assert.deepEqual(h.vscode.window.errors, []);
 });

@@ -1,4 +1,4 @@
-const { window, workspace, commands, ColorThemeKind, MarkdownString, StatusBarAlignment, Uri } = require('vscode');
+const { window, workspace, commands, debug, ColorThemeKind, MarkdownString, StatusBarAlignment, Uri } = require('vscode');
 const { project, symbols, initial, rotate, shortLabel } = require('./marks');
 
 function activate({ globalState, subscriptions, extensionUri }) {
@@ -13,6 +13,8 @@ function activate({ globalState, subscriptions, extensionUri }) {
   function display(mark, label) {
     const kind = window.activeColorTheme.kind;
     item.color = kind === ColorThemeKind.Light ? mark.light : kind === ColorThemeKind.Dark ? mark.dark : undefined;
+    // The debugging status bar is colored, and mark colors lose contrast on it.
+    if (debug.activeDebugSession) item.color = undefined;
     item.text = glyph(mark) + ' ' + shortLabel(label);
     item.accessibilityInformation = { role: 'button', label: label + ', ' + mark.name + ', choose symbol' };
     const tip = new MarkdownString();
@@ -146,6 +148,7 @@ function activate({ globalState, subscriptions, extensionUri }) {
   subscriptions.push(
     { dispose: () => activePicker?.qp.dispose() },
     window.onDidChangeActiveColorTheme(() => enqueue('theme')),
+    debug.onDidChangeActiveDebugSession(() => enqueue('theme')),
     workspace.onDidChangeWorkspaceFolders(() => enqueue('open'))
   );
   return enqueue('open');
