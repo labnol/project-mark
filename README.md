@@ -1,19 +1,26 @@
-# Project Mark
+# Project Mark — Extension for VS Code, Antigravity and Grok Build
 
-**Tell your VS Code windows apart at a glance.**
+[![Visual Studio Marketplace version](https://vsmarketplacebadges.dev/version/labnol.project-mark.svg)](https://marketplace.visualstudio.com/items?itemName=labnol.project-mark)
+[![Marketplace installs](https://vsmarketplacebadges.dev/installs/labnol.project-mark.svg)](https://marketplace.visualstudio.com/items?itemName=labnol.project-mark)
+[![MIT license](https://img.shields.io/github/license/labnol/project-mark)](LICENSE)
 
-Give your API a green clover and your mobile app a pink heart. Each window shows its mark in the editor toolbar and status bar, so you can spot the right project even when windows overlap. Your theme and `.vscode/settings.json` stay untouched.
+**Tell your project windows apart at a glance.**
+
+Give your API a green clover and your mobile app a pink heart. Each project shows its symbol in the editor toolbar and status bar, so you can spot the right window even when several overlap. Project Mark leaves your theme and repository files untouched.
 
 ![Four overlapping windows using the same dark theme. An orange spark marks infra-ops, a blue wave marks docs-site, a pink heart marks mobile-app, and a green clover marks api-server.](images/stacked.png)
 
 ## Installation
 
-To build the `.vsix` file from source, run `npm run package` in the project directory with Node.js 20 or later.
+**[Install Project Mark from the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=labnol.project-mark)** for VS Code 1.85 or later.
 
-1. Open the Command Palette in VS Code (`Cmd+Shift+P` on macOS or `Ctrl+Shift+P` on Windows and Linux).
-2. Run **Extensions: Install from VSIX…** and select the file.
+### Install from a VSIX file
 
-Project Mark targets VS Code 1.85 or later. In VS Code-based editors such as Antigravity IDE and Grok Build, look for the same VSIX installation command. Toolbar placement may vary by editor.
+For Antigravity and Grok Build, use the steps below if your editor supports VSIX installation. Toolbar placement may vary by editor.
+
+1. Build the extension from source by running `npm run package` in the project directory with Node.js 22 or later.
+2. Open the Command Palette (`Cmd+Shift+P` on macOS or `Ctrl+Shift+P` on Windows and Linux).
+3. Run **Extensions: Install from VSIX…** and select the generated `.vsix` file.
 
 ## Features
 
@@ -61,7 +68,7 @@ Yes. Project Mark tries to avoid the six most recently used symbols when assigni
 <details>
 <summary>Development</summary>
 
-Use Node.js 20 or later. Run these commands from the project directory.
+Use Node.js 22 or later. Run these commands from the project directory.
 
 | Command | Purpose |
 | --- | --- |
