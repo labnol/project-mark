@@ -1,0 +1,356 @@
+{
+  "name": "project-mark",
+  "displayName": "Project Mark",
+  "description": "Tell project windows apart at a glance. Pick a colored symbol for the editor toolbar and status bar without changing your theme or repo settings.",
+  "version": "0.5.5",
+  "publisher": "labnol",
+  "private": true,
+  "preview": true,
+  "license": "MIT",
+  "author": {
+    "name": "Amit Agarwal",
+    "url": "https://www.labnol.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/labnol/project-mark.git"
+  },
+  "homepage": "https://github.com/labnol/project-mark#readme",
+  "bugs": {
+    "url": "https://github.com/labnol/project-mark/issues"
+  },
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#181818",
+    "theme": "dark"
+  },
+  "qna": "marketplace",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "workspace",
+    "project",
+    "window",
+    "window tint",
+    "peacock",
+    "color",
+    "symbols",
+    "badge",
+    "status bar",
+    "editor toolbar",
+    "git worktree",
+    "multi-root",
+    "restricted mode"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:host": "sh test/host.sh code",
+    "icons": "python3 scripts/icons.py",
+    "package": "npx @vscode/vsce package --no-dependencies --githubBranch main"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "projectMark.next",
+        "title": "Next Symbol",
+        "category": "Project Mark",
+        "enablement": "workspaceFolderCount > 0"
+      },
+      {
+        "command": "projectMark.previous",
+        "title": "Previous Symbol",
+        "category": "Project Mark",
+        "enablement": "workspaceFolderCount > 0"
+      },
+      {
+        "command": "projectMark.choose",
+        "title": "Choose Symbol…",
+        "category": "Project Mark",
+        "enablement": "workspaceFolderCount > 0"
+      },
+      {
+        "command": "projectMark.reset",
+        "title": "Reset Symbol",
+        "category": "Project Mark",
+        "enablement": "workspaceFolderCount > 0"
+      },
+      {
+        "command": "projectMark.pick.peaks",
+        "title": "Project Mark: Choose Symbol (Peaks)",
+        "icon": {
+          "dark": "./icons/peaks-dark.svg",
+          "light": "./icons/peaks-light.svg"
+        },
+        "tooltip": "Project Mark · Peaks — Choose Symbol…"
+      },
+      {
+        "command": "projectMark.pick.spark",
+        "title": "Project Mark: Choose Symbol (Spark)",
+        "icon": {
+          "dark": "./icons/spark-dark.svg",
+          "light": "./icons/spark-light.svg"
+        },
+        "tooltip": "Project Mark · Spark — Choose Symbol…"
+      },
+      {
+        "command": "projectMark.pick.clover",
+        "title": "Project Mark: Choose Symbol (Clover)",
+        "icon": {
+          "dark": "./icons/clover-dark.svg",
+          "light": "./icons/clover-light.svg"
+        },
+        "tooltip": "Project Mark · Clover — Choose Symbol…"
+      },
+      {
+        "command": "projectMark.pick.heart",
+        "title": "Project Mark: Choose Symbol (Heart)",
+        "icon": {
+          "dark": "./icons/heart-dark.svg",
+          "light": "./icons/heart-light.svg"
+        },
+        "tooltip": "Project Mark · Heart — Choose Symbol…"
+      },
+      {
+        "command": "projectMark.pick.wave",
+        "title": "Project Mark: Choose Symbol (Wave)",
+        "icon": {
+          "dark": "./icons/wave-dark.svg",
+          "light": "./icons/wave-light.svg"
+        },
+        "tooltip": "Project Mark · Wave — Choose Symbol…"
+      },
+      {
+        "command": "projectMark.pick.bolt",
+        "title": "Project Mark: Choose Symbol (Bolt)",
+        "icon": {
+          "dark": "./icons/bolt-dark.svg",
+          "light": "./icons/bolt-light.svg"
+        },
+        "tooltip": "Project Mark · Bolt — Choose Symbol…"
+      },
+      {
+        "command": "projectMark.pick.bloom",
+        "title": "Project Mark: Choose Symbol (Bloom)",
+        "icon": {
+          "dark": "./icons/bloom-dark.svg",
+          "light": "./icons/bloom-light.svg"
+        },
+        "tooltip": "Project Mark · Bloom — Choose Symbol…"
+      },
+      {
+        "command": "projectMark.pick.leaf",
+        "title": "Project Mark: Choose Symbol (Leaf)",
+        "icon": {
+          "dark": "./icons/leaf-dark.svg",
+          "light": "./icons/leaf-light.svg"
+        },
+        "tooltip": "Project Mark · Leaf — Choose Symbol…"
+      },
+      {
+        "command": "projectMark.pick.gem",
+        "title": "Project Mark: Choose Symbol (Gem)",
+        "icon": {
+          "dark": "./icons/gem-dark.svg",
+          "light": "./icons/gem-light.svg"
+        },
+        "tooltip": "Project Mark · Gem — Choose Symbol…"
+      },
+      {
+        "command": "projectMark.pick.moon",
+        "title": "Project Mark: Choose Symbol (Moon)",
+        "icon": {
+          "dark": "./icons/moon-dark.svg",
+          "light": "./icons/moon-light.svg"
+        },
+        "tooltip": "Project Mark · Moon — Choose Symbol…"
+      }
+    ],
+    "icons": {
+      "project-mark-peaks": {
+        "description": "Peaks project symbol",
+        "default": {
+          "fontPath": "./icons/marks.woff",
+          "fontCharacter": "\\e000"
+        }
+      },
+      "project-mark-spark": {
+        "description": "Spark project symbol",
+        "default": {
+          "fontPath": "./icons/marks.woff",
+          "fontCharacter": "\\e001"
+        }
+      },
+      "project-mark-clover": {
+        "description": "Clover project symbol",
+        "default": {
+          "fontPath": "./icons/marks.woff",
+          "fontCharacter": "\\e002"
+        }
+      },
+      "project-mark-heart": {
+        "description": "Heart project symbol",
+        "default": {
+          "fontPath": "./icons/marks.woff",
+          "fontCharacter": "\\e003"
+        }
+      },
+      "project-mark-wave": {
+        "description": "Wave project symbol",
+        "default": {
+          "fontPath": "./icons/marks.woff",
+          "fontCharacter": "\\e004"
+        }
+      },
+      "project-mark-bolt": {
+        "description": "Bolt project symbol",
+        "default": {
+          "fontPath": "./icons/marks.woff",
+          "fontCharacter": "\\e005"
+        }
+      },
+      "project-mark-bloom": {
+        "description": "Bloom project symbol",
+        "default": {
+          "fontPath": "./icons/marks.woff",
+          "fontCharacter": "\\e006"
+        }
+      },
+      "project-mark-leaf": {
+        "description": "Leaf project symbol",
+        "default": {
+          "fontPath": "./icons/marks.woff",
+          "fontCharacter": "\\e007"
+        }
+      },
+      "project-mark-gem": {
+        "description": "Gem project symbol",
+        "default": {
+          "fontPath": "./icons/marks.woff",
+          "fontCharacter": "\\e008"
+        }
+      },
+      "project-mark-moon": {
+        "description": "Moon project symbol",
+        "default": {
+          "fontPath": "./icons/marks.woff",
+          "fontCharacter": "\\e009"
+        }
+      }
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "projectMark.pick.peaks",
+          "when": "projectMark.symbol == peaks",
+          "group": "navigation@-100"
+        },
+        {
+          "command": "projectMark.pick.spark",
+          "when": "projectMark.symbol == spark",
+          "group": "navigation@-100"
+        },
+        {
+          "command": "projectMark.pick.clover",
+          "when": "projectMark.symbol == clover",
+          "group": "navigation@-100"
+        },
+        {
+          "command": "projectMark.pick.heart",
+          "when": "projectMark.symbol == heart",
+          "group": "navigation@-100"
+        },
+        {
+          "command": "projectMark.pick.wave",
+          "when": "projectMark.symbol == wave",
+          "group": "navigation@-100"
+        },
+        {
+          "command": "projectMark.pick.bolt",
+          "when": "projectMark.symbol == bolt",
+          "group": "navigation@-100"
+        },
+        {
+          "command": "projectMark.pick.bloom",
+          "when": "projectMark.symbol == bloom",
+          "group": "navigation@-100"
+        },
+        {
+          "command": "projectMark.pick.leaf",
+          "when": "projectMark.symbol == leaf",
+          "group": "navigation@-100"
+        },
+        {
+          "command": "projectMark.pick.gem",
+          "when": "projectMark.symbol == gem",
+          "group": "navigation@-100"
+        },
+        {
+          "command": "projectMark.pick.moon",
+          "when": "projectMark.symbol == moon",
+          "group": "navigation@-100"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "projectMark.pick.peaks",
+          "when": "false"
+        },
+        {
+          "command": "projectMark.pick.spark",
+          "when": "false"
+        },
+        {
+          "command": "projectMark.pick.clover",
+          "when": "false"
+        },
+        {
+          "command": "projectMark.pick.heart",
+          "when": "false"
+        },
+        {
+          "command": "projectMark.pick.wave",
+          "when": "false"
+        },
+        {
+          "command": "projectMark.pick.bolt",
+          "when": "false"
+        },
+        {
+          "command": "projectMark.pick.bloom",
+          "when": "false"
+        },
+        {
+          "command": "projectMark.pick.leaf",
+          "when": "false"
+        },
+        {
+          "command": "projectMark.pick.gem",
+          "when": "false"
+        },
+        {
+          "command": "projectMark.pick.moon",
+          "when": "false"
+        }
+      ]
+    }
+  }
+}
