@@ -104,7 +104,7 @@ function createHarness() {
     getQuickPick: () => activeQuickPick,
     fireTheme: kind => { vscode.window.activeColorTheme.kind = kind; return themeListener(); },
     fireFolders: folders => { vscode.workspace.workspaceFolders = folders; return folderListener(); },
-    fireDebug: session => { vscode.debug.activeDebugSession = session; return debugListener?.(); }
+    fireDebug: session => { vscode.debug.activeDebugSession = session; return debugListener(); }
   };
 }
 
