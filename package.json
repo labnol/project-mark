@@ -2,7 +2,7 @@
   "name": "project-mark",
   "displayName": "Project Mark",
   "description": "Tell project windows apart at a glance. Pick a colored symbol for the editor toolbar and status bar without changing your theme or repo settings.",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "publisher": "labnol",
   "private": true,
   "license": "MIT",
