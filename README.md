@@ -14,13 +14,20 @@ Give your API a green clover and your mobile app a pink heart. Each project show
 
 **[Install Project Mark from the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=labnol.project-mark)** for VS Code 1.85 or later.
 
+The extension is also available on the [Open VSX Registry](https://open-vsx.org/extension/labnol/project-mark).
+
+To install it directly, paste the link for your editor into your browser's address bar:
+
+- Antigravity: `antigravity-ide:extension/labnol.project-mark`
+- Cursor and Grok Build: `cursor:extension/labnol.project-mark`
+
 ### Install from a VSIX file
 
-For Antigravity and Grok Build, use the steps below if your editor supports VSIX installation. Toolbar placement may vary by editor.
+For other editors based on VS Code, use the steps below if your editor supports VSIX installation. Toolbar placement may vary by editor.
 
-1. Build the extension from source by running `npm run package` in the project directory with Node.js 22 or later.
+1. Download the `.vsix` file from the [latest release](https://github.com/labnol/project-mark/releases/latest).
 2. Open the Command Palette (`Cmd+Shift+P` on macOS or `Ctrl+Shift+P` on Windows and Linux).
-3. Run **Extensions: Install from VSIX…** and select the generated `.vsix` file.
+3. Run **Extensions: Install from VSIX…** and select the downloaded file.
 
 ## Features
 
